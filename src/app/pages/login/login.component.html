@@ -1,0 +1,30 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">
+    <i class="fa-solid fa-right-to-bracket"></i> Student Login
+  </h2>
+
+  <form (ngSubmit)="login()" class="card p-4 shadow">
+
+    <input
+      type="text"
+      class="form-control mb-3"
+      placeholder="User ID (e.g., STU123456)"
+      [(ngModel)]="credentials.userId"
+      name="userId"
+      required
+    />
+
+    <input
+      type="password"
+      class="form-control mb-3"
+      placeholder="Password"
+      [(ngModel)]="credentials.password"
+      name="password"
+      required
+    />
+
+    <button class="btn btn-success w-100">
+      Login
+    </button>
+  </form>
+</div>

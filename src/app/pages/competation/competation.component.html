@@ -1,0 +1,73 @@
+
+<div class="container my-5">
+
+  <h2 class="text-center fw-bold mb-4">
+    <i class="fa-solid fa-trophy"></i> Competitions
+  </h2>
+
+  <div class="row">
+
+    <div class="col-md-4 mb-4"
+      *ngFor="let c of competitions">
+
+      <div class="card competition-card shadow h-100">
+
+        <div class="card-body">
+
+          <h5 class="card-title fw-bold">
+            {{ c.name }}
+          </h5>
+
+          <span
+            class="badge mb-2"
+            [ngClass]="{
+              'bg-success': getStatus(c) === 'Open',
+              'bg-warning': getStatus(c) === 'Upcoming',
+              'bg-danger': getStatus(c) === 'Closed'
+            }">
+            {{ getStatus(c) }}
+          </span>
+
+          <p class="mt-2">
+            <i class="fa-solid fa-gift"></i>
+            <strong>Prize:</strong> {{ c.prize }}
+          </p>
+
+          <p>
+            <i class="fa-solid fa-calendar"></i>
+            {{ c.startDate }} → {{ c.endDate }}
+          </p>
+
+        </div>
+
+        <div class="card-footer bg-transparent border-0">
+
+          <a
+            *ngIf="getStatus(c) === 'Open'"
+            class="btn btn-primary w-100"
+            [routerLink]="['/submitProjects']"
+            [queryParams]="{ competition: c.name }">
+            Register Now
+          </a>
+
+          <button
+            *ngIf="getStatus(c) !== 'Open'"
+            class="btn btn-secondary w-100"
+            disabled>
+            Registration Closed
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <div *ngIf="!competitions.length"
+    class="text-center text-muted mt-5">
+    No competitions available yet.
+  </div>
+
+</div>

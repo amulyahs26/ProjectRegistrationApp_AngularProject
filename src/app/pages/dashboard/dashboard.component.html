@@ -1,0 +1,72 @@
+<div class="container mt-4">
+
+  <!-- Welcome Message -->
+  <h3 class="mb-4">
+    <i class="fa-solid fa-user-graduate"></i>
+    {{ welcomeMessage }}
+  </h3>
+
+  <!-- Profile Cards -->
+  <div class="row mb-4 text-center">
+    <div class="col-md-3 mb-3">
+      <div class="card shadow p-3">
+        <i class="fa-solid fa-upload fa-2x mb-2 text-primary"></i>
+        <h5>Submitted Projects</h5>
+        <p class="fw-bold">{{ countSubmittedProjects() }}</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card shadow p-3">
+        <i class="fa-solid fa-calendar-days fa-2x mb-2 text-success"></i>
+        <h5>Upcoming Competitions</h5>
+        <p class="fw-bold">{{ upcomingCompetitions() }}</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card shadow p-3">
+        <i class="fa-solid fa-hourglass-half fa-2x mb-2 text-warning"></i>
+        <h5>Pending Reviews</h5>
+        <p class="fw-bold">{{ countPendingReviews() }}</p>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="card shadow p-3">
+        <i class="fa-solid fa-trophy fa-2x mb-2 text-danger"></i>
+        <h5>Achievements</h5>
+        <p class="fw-bold">{{ achievements() }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submitted Projects Table -->
+  <div class="card shadow p-3">
+    <h5 class="mb-3">Submitted Projects</h5>
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Project ID</th>
+          <th>Team Head</th>
+          <th>Team Members</th>
+          <th>College</th>
+          <th>Status</th>
+          <th>Marks</th>
+          <th>Remarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let project of submittedProjects">
+          <td>{{ project.userId }}</td>
+          <td>{{ project.teamHeadName }}</td>
+          <td>{{ project.otherMembers?.join(', ') || 'N/A' }}</td>
+          <td>{{ project.college }}</td>
+          <td>{{ project.status || 'Pending' }}</td>
+          <td>{{ project.marks || 'N/A' }}</td>
+          <td>{{ project.remarks || 'N/A' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

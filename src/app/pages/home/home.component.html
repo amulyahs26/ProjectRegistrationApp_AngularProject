@@ -1,0 +1,245 @@
+<!-- ================= HERO SECTION ================= -->
+<section class="hero text-center text-white d-flex align-items-center">
+  <div class="container">
+    <h1 class="display-3 fw-bold">
+      Student Project Competition 2025
+    </h1>
+
+    <p class="lead mt-3">
+      A National-Level Platform to Innovate, Compete & Win
+    </p>
+
+    <div class="mt-4">
+      <a routerLink="/register" class="btn btn-primary btn-lg me-3">
+        <i class="fa-solid fa-pen-to-square"></i> Register Now
+      </a>
+      <a routerLink="/competations" class="btn btn-outline-light btn-lg">
+        <i class="fa-solid fa-diagram-project"></i> Explore Competitions
+      </a>
+    </div>
+  </div>
+</section>
+<section *ngIf="winners.length"
+  class="bg-dark text-white p-5 text-center">
+
+  <h1>🏆 Recent Winner</h1>
+  <h3>{{ winners[0].teamHead }}</h3>
+  <p>{{ winners[0].projectTitle }}</p>
+  <span class="badge bg-warning">
+    {{ winners[0].competitionName }}
+  </span>
+</section>
+<h3 class="mt-4">Past Winners</h3>
+
+<div class="row">
+  <div class="col-md-4"
+    *ngFor="let w of winners.slice(1)">
+    <div class="card shadow p-3 mb-3">
+      <h5>{{ w.teamHead }}</h5>
+      <p>{{ w.projectTitle }}</p>
+      <span class="badge bg-secondary">
+        {{ w.competitionName }}
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= ABOUT SECTION ================= -->
+<section class="container my-5">
+  <div class="row align-items-center">
+    <div class="col-md-6">
+      <h2 class="fw-bold">About the Competition</h2>
+      <p class="mt-3">
+        The Student Project Competition 2025 is designed to encourage
+        innovation, teamwork, and problem-solving among students.
+        Participants can submit real-world projects across multiple domains
+        and showcase their technical expertise.
+      </p>
+      <p>
+        This platform provides an end-to-end digital solution for
+        registration, project submission, evaluation, and result declaration.
+      </p>
+    </div>
+
+    <div class="col-md-6 text-center">
+      <i class="fa-solid fa-lightbulb fa-7x text-warning"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section class="bg-light py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">
+      Platform Features
+    </h2>
+
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <i class="fa-solid fa-users fa-3x text-primary mb-3"></i>
+        <h4>Team Registration</h4>
+        <p>
+          Register as an individual or form teams to collaborate on innovative ideas.
+        </p>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <i class="fa-solid fa-upload fa-3x text-success mb-3"></i>
+        <h4>Project Submission</h4>
+        <p>
+          Submit project title, domain, abstract, and implementation details.
+        </p>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <i class="fa-solid fa-shield-halved fa-3x text-danger mb-3"></i>
+        <h4>Secure Evaluation</h4>
+        <p>
+          Judges evaluate projects fairly using a centralized dashboard.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DOMAINS ================= -->
+<section class="container my-5">
+  <h2 class="text-center fw-bold mb-4">Project Domains</h2>
+
+  <div class="row g-4">
+
+    <!-- AI -->
+    <div class="col-md-3">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995" alt="AI">
+            <h5>Artificial Intelligence</h5>
+          </div>
+          <div class="flip-card-back">
+            <i class="fa-solid fa-brain fa-3x mb-3"></i>
+            <p>
+              Projects involving Machine Learning, Deep Learning,
+              Computer Vision, and Intelligent Systems.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Web -->
+    <div class="col-md-3">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Web">
+            <h5>Web Development</h5>
+          </div>
+          <div class="flip-card-back">
+            <i class="fa-solid fa-globe fa-3x mb-3"></i>
+            <p>
+              Full-stack, frontend, backend, and cloud-based
+              web application projects.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IoT -->
+    <div class="col-md-3">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc" alt="IoT">
+            <h5>IoT & Embedded</h5>
+          </div>
+          <div class="flip-card-back">
+            <i class="fa-solid fa-microchip fa-3x mb-3"></i>
+            <p>
+              Hardware-software integrated systems using sensors,
+              controllers, and real-time data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cyber -->
+    <div class="col-md-3">
+      <div class="flip-card">
+        <div class="flip-card-inner">
+          <div class="flip-card-front">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b" alt="Cyber">
+            <h5>Cyber Security</h5>
+          </div>
+          <div class="flip-card-back">
+            <i class="fa-solid fa-lock fa-3x mb-3"></i>
+            <p>
+              Security analysis, ethical hacking, encryption,
+              and secure system design projects.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="bg-dark text-white py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">
+      How It Works
+    </h2>
+
+    <div class="row text-center">
+      <div class="col-md-3">
+        <i class="fa-solid fa-user-plus fa-3x mb-3"></i>
+        <h5>1. Register</h5>
+        <p>Create your student or team profile</p>
+      </div>
+
+      <div class="col-md-3">
+        <i class="fa-solid fa-file-arrow-up fa-3x mb-3"></i>
+        <h5>2. Submit</h5>
+        <p>Upload project details</p>
+      </div>
+
+      <div class="col-md-3">
+        <i class="fa-solid fa-gavel fa-3x mb-3"></i>
+        <h5>3. Evaluate</h5>
+        <p>Judges review submissions</p>
+      </div>
+
+      <div class="col-md-3">
+        <i class="fa-solid fa-trophy fa-3x mb-3"></i>
+        <h5>4. Win</h5>
+        <p>Top projects receive awards</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+<section class="container my-5 text-center">
+  <h2 class="fw-bold">
+    Ready to Showcase Your Innovation?
+  </h2>
+  <p class="mt-3">
+    Join hundreds of students competing for recognition and prizes.
+  </p>
+
+  <a routerLink="/register" class="btn btn-success btn-lg mt-2">
+    <i class="fa-solid fa-rocket"></i> Get Started
+  </a>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-black text-white text-center py-3">
+  <p class="mb-0">
+    © 2025 Student Project Competition | Powered by Angular 19
+  </p>
+</footer>

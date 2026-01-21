@@ -1,0 +1,56 @@
+<div class="container mt-5">
+  <h3 class="text-center">Submit Project</h3>
+
+  <!-- Registered team summary (comes from registration) -->
+  <div *ngIf="project.registrationId" class="alert alert-info mt-3">
+    <div><strong>Team ID:</strong> {{ project.registrationId }}</div>
+    <div><strong>Team Head:</strong> {{ project.teamHead }}</div>
+    <div><strong>College:</strong> {{ project.college }}</div>
+  </div>
+
+  <!-- Competition selection (hidden when coming from registration) -->
+  <ng-container *ngIf="!registrationUserId; else registeredCompetition">
+    <select class="form-select mb-3"
+      [(ngModel)]="selectedCompetition"
+      required>
+      <option value="">-- Select Competition --</option>
+      <option *ngFor="let c of competitions" [value]="c.name">
+        {{ c.name }}
+      </option>
+    </select>
+  </ng-container>
+  <ng-template #registeredCompetition>
+    <input class="form-control mb-3"
+      [value]="project.competitionName"
+      readonly>
+  </ng-template>
+
+  <!-- Project Title -->
+  <input class="form-control mb-3"
+    placeholder="Project Title"
+    [(ngModel)]="project.projectTitle"
+    required>
+
+  <!-- Project Abstract (only on submit page) -->
+  <textarea class="form-control mb-3"
+    placeholder="Project Abstract (short summary of your idea)"
+    [(ngModel)]="project.abstract"
+    rows="3"
+    required></textarea>
+
+  <!-- Domain -->
+  <select class="form-select mb-3"
+    [(ngModel)]="project.domain"
+    required>
+    <option value="">-- Select Domain --</option>
+    <option>AI</option>
+    <option>Web</option>
+    <option>IoT</option>
+    <option>Cyber Security</option>
+  </select>
+
+  <button class="btn btn-success w-100"
+    (click)="submitProject()">
+    Submit Project
+  </button>
+</div>

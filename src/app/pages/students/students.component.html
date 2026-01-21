@@ -1,0 +1,53 @@
+<div class="container my-5">
+  <h3 class="text-center mb-4">
+    <i class="fa-solid fa-graduation-cap me-2"></i>
+    Student Results
+  </h3>
+
+  <div class="card p-3 shadow-sm mb-4">
+    <label class="form-label">Enter your Team ID (shown after registration)</label>
+    <div class="input-group">
+      <input type="text"
+        class="form-control"
+        [(ngModel)]="teamId"
+        placeholder="e.g. STU123456">
+      <button class="btn btn-primary" type="button" (click)="searchResults()">
+        View Result
+      </button>
+    </div>
+    <small class="text-muted mt-2 d-block">
+      Remarks and marks will be visible only if your team has been announced as a Winner.
+    </small>
+  </div>
+
+  <div *ngIf="infoMessage" class="alert alert-info">
+    {{ infoMessage }}
+  </div>
+
+  <div *ngIf="results.length">
+    <h5 class="mb-3">Your Winner Result</h5>
+    <div *ngFor="let r of results" class="card shadow-sm mb-3 p-3">
+      <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+        <div>
+          <h6 class="mb-1">{{ r.projectTitle }}</h6>
+          <div class="small text-muted">
+            <span class="me-3"><strong>Competition:</strong> {{ r.competitionName }}</span>
+            <span class="me-3"><strong>Team Head:</strong> {{ r.teamHead }}</span>
+            <span><strong>College:</strong> {{ r.college }}</span>
+          </div>
+        </div>
+        <span class="badge bg-warning text-dark align-self-start">
+          Winner · {{ r.marks }} Marks
+        </span>
+      </div>
+      <div class="mb-1" *ngIf="r.remarks">
+        <strong>Remarks:</strong>
+        <span>{{ r.remarks }}</span>
+      </div>
+      <div class="small text-muted" *ngIf="r.abstract">
+        <strong>Abstract:</strong>
+        <span>{{ r.abstract }}</span>
+      </div>
+    </div>
+  </div>
+</div>
